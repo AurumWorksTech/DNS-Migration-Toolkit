@@ -1,0 +1,14 @@
+# DNS exports may reveal customer infrastructure and verification tokens.
+*.tsv
+*.axfr
+*.zone
+*.log
+*.dns.txt
+*transfer*.txt
+*.json
+*report*.txt
+backups/
+reports/
+output/
+.env
+.DS_Store

@@ -1,0 +1,12 @@
+# Customer-specific public DNS record names to check.
+# NAME TYPE [TYPE ...] (whitespace-separated; @ means the zone apex).
+# Supply names relative to the domain or a fully-qualified name within it.
+# Add ALL known public hostnames from the old provider's export.
+portal A AAAA CNAME HTTPS
+vpn A AAAA CNAME
+selector1._domainkey TXT
+selector2._domainkey TXT
+_google._domainkey TXT
+_sip._tls SRV
+_sipfederationtls._tcp SRV
+# _acme-challenge.portal TXT

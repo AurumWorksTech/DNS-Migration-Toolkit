@@ -1,0 +1,19 @@
+name: Shell checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y shellcheck dnsutils
+      - name: Bash syntax
+        run: bash -n dns-migrate.sh tests/test.sh
+      - name: ShellCheck
+        run: shellcheck --severity=warning dns-migrate.sh tests/test.sh
+      - name: Offline mocked DNS tests
+        run: ./tests/test.sh
