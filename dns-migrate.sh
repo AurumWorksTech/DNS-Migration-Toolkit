@@ -283,7 +283,7 @@ validate_snapshot() {
 }
 
 extract_records() {
-  local file="$1" ignore="$2" formatted list
+  local file="$1" ignore="$2" list
   list=",${ignore^^},"
   awk -F '\t' -v exclusions="$list" '
     /^#/ || $0=="name\ttype\tvalue" || NF<3 { next }
